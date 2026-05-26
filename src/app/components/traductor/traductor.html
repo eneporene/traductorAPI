@@ -1,0 +1,36 @@
+<div class="container mt-4 p-4 rounded">
+    <form>
+
+        <div class="mb-3 w-50">
+            <div class="container mt-4" style="max-width: 400px;">
+                <label for="selectOpciones" class="form-label">Fuente</label>
+            
+                <select id="selectOpciones" class="form-select" [(ngModel)]="source" name="source">
+            
+                    <option *ngFor="let lenguaje of lenguajes" [value]="lenguaje.code">
+                        {{ lenguaje.language }}
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mb-3 w-50">
+            <label for="destino" class="form-label">Destino</label>
+            <input type="text" class="form-control" id="destino" placeholder="Ej: es" name="target" [(ngModel)]="target">
+        </div>
+
+        <div class="mb-3 w-50">
+            <label for="texto" class="form-label">Texto a traducir</label>
+            <textarea class="form-control" id="texto" rows="3" name="text" [(ngModel)]="text"></textarea>
+        </div>
+
+            <button type="button" class="btn btn-primary mb-3" (click)="traducir()">Traducir</button>
+
+        <div class="mb-3 w-50">
+            <label for="traduccion" class="form-label">Traducción:{{result}}</label>
+            <textarea class="form-control" id="traduccion" rows="3" name="result" [ngModel]="result" readonly></textarea>
+        </div>
+    </form>
+
+    <button class="btn btn-primary" (click)="obtenerLenguajes()">Obtener lenguajes</button>
+</div>
